@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Malam perak ulang tahun</title>
+    <meta
+      name="claude:search"
+      content="Kartu ucapan ulang tahun interaktif bertema ungu dan perak. Buka kado, pecahkan balon, potong kue, geser dan balik lima foto, buka segel surat, lalu nyalakan kembang api."
+    />
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?f amily=Gloock&family=Figtree:wght@400;600&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <main>
+      <section id="s-kado">
+        <p class="label">Sebuah kiriman untuk <span data-nama></span></p>
+        <h1 id="kadoJudul">Ketuk kadonya</h1>
+        <button class="kado" id="kado" aria-label="Buka kado">
+          <span class="tutupkado"><i class="pitaikat"></i></span
+          ><span class="badan"></span><span class="nomor" id="sisa">3</span>
+        </button>
+        <p id="kadoInfo">Tiga ketukan lagi.</p>
+      </section>
+
+      <section id="s-balon">
+        <p class="label">Harapan</p>
+        <h2>Pecahkan semua balon</h2>
+        <p>Setiap balon menyimpan satu kata rahasia.</p>
+        <div class="sr" id="kalimat" aria-live="polite"></div>
+        <div class="arena" id="arena"></div>
+      </section>
+
+      <section id="s-kue">
+        <p class="label">Perayaan</p>
+        <h2 id="kueJudul">Matikan lilinnya</h2>
+        <div class="cake" id="cake"></div>
+        <p id="kueInfo">
+          Sentuh apinya satu per satu, atau tahan tombol untuk meniup.
+        </p>
+        <button class="btn hold" id="tiup">
+          <span>Tahan untuk meniup</span>
+        </button>
+      </section>
+
+      <section id="s-foto">
+        <p class="label">Kenangan</p>
+        <h2>Lima cerita</h2>
+        <div class="tumpuk" id="tumpuk"></div>
+        <p>
+          Ketuk untuk membalik foto. Geser ke samping untuk foto berikutnya.
+        </p>
+        <div class="titik" id="titik" aria-hidden="true"></div>
+      </section>
+
+      <section id="s-toples">
+        <p class="label">Dari hati</p>
+        <h2>Kenapa kamu berarti</h2>
+        <button class="toples" id="toples" aria-label="Ambil satu gulungan">
+          <span class="tutupt"></span><span class="isi" id="isiToples"></span>
+        </button>
+        <p id="toplesInfo">Ketuk toplesnya untuk mengambil satu alasan.</p>
+        <div class="catatan" id="catatan" aria-live="polite" hidden></div>
+      </section>
+
+      <section id="s-surat">
+        <p class="label">Pesan</p>
+        <h2 id="suratJudul">Ada surat bersegel</h2>
+        <div class="amplop" id="amplop">
+          <span class="lipatan"></span>
+          <button
+            class="segel"
+            id="segel"
+            aria-label="Tahan untuk membuka segel"
+          >
+            ✦
+          </button>
+        </div>
+        <p id="suratInfo">Tahan segelnya sampai penuh.</p>
+        <article class="surat" id="surat" hidden>
+          <h2>Untuk <span data-nama></span>,</h2>
+          <p id="isi"></p>
+        </article>
+      </section>
+
+      <section id="s-peluk">
+        <p class="label">Untuk hari yang berat</p>
+        <h2 id="pelukJudul">Ada reminder buat kamu</h2>
+        <button
+          class="peluk"
+          id="peluk"
+          aria-label="Tahan untuk menerima pelukan"
+        >
+          ♥
+        </button>
+        <p id="pelukInfo">Tahan hatinya, jangan dilepas dulu.</p>
+      </section>
+
+      <section id="s-lentera">
+        <p class="label">Doamu</p>
+        <h2>Terbangkan satu harapan</h2>
+        <div class="lentera" id="lentera" aria-hidden="true"></div>
+        <form id="formHarap">
+          <input
+            id="harap"
+            maxlength="80"
+            autocomplete="off"
+            placeholder="Tulis harapanmu"
+            aria-label="Harapanmu"
+          /><button class="btn" type="submit">Terbangkan</button>
+        </form>
+        <p id="harapInfo">Hanya langit yang tahu. Tulisanmu tidak disimpan.</p>
+      </section>
+
+      <section id="s-akhir">
+        <p class="label">Langit malam</p>
+        <h2>Selamat ulang tahun, <span data-nama></span></h2>
+        <p>
+          Ketuk di mana saja untuk kembang api. Seret untuk menggambar bintang.
+        </p>
+        <p id="jumlah"></p>
+      </section>
+    </main>
+    <div class="pemutar" id="pemutar">
+      <button class="piringan" id="piringan" aria-label="Putar lagu">
+        <span class="tengah" id="tengah">♥</span>
+      </button>
+      <span class="lengan" aria-hidden="true"></span>
+    </div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <button class="mute" id="mute" aria-pressed="false">Suara: nyala</button>
+    <script src="script.js"></script>
+  </body>
+</html>
